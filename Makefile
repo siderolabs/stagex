@@ -12,7 +12,7 @@
 # truth for the version: CI may pass it through (possibly empty), in which case
 # we fall back to the pinned default below.
 STAGEX_REPO ?= https://codeberg.org/stagex/stagex.git
-STAGEX_REF  := $(or $(strip $(STAGEX_REF)),2026.09.0)
+STAGEX_REF  := $(or $(strip $(STAGEX_REF)),2026.11.1)
 STAGEX_DIR  ?= _out/stagex
 
 # Source-cache image: a flat image holding the pre-fetched `fetch/` tree, keyed
