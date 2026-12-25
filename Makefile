@@ -36,11 +36,8 @@ BUILDER           ?= docker buildx
 # default BUILDER, single node).
 CROSS_BUILDER_NAME ?=
 
-# Patches applied to the upstream tree, in order. The stage3 fix is an
-# upstream-bound bug fix; tag.patch / ttl.sh.patch are siderolabs-specific.
+# Patches applied to the upstream tree, in order. Both are siderolabs-specific.
 PATCHES := \
-	0001-fix-make-stage3-cross-compile-for-linux-arm64-again.patch \
-	0002-fix-core-llvm-rm-nsan-on-arm64.patch \
 	tag.patch \
 	ttl.sh.patch
 
@@ -124,7 +121,7 @@ $(STAGEX_DIR):
 clone: | $(STAGEX_DIR) ## Clone the upstream StageX tree at STAGEX_REF
 
 $(PATCH_STAMP): $(PATCHES) | $(STAGEX_DIR)
-	for p in $(PATCHES); do patch -d $(STAGEX_DIR) -p1 < $$p; done
+	for p in $(PATCHES); do patch -d $(STAGEX_DIR) -p1 < $$p || exit 1; done
 	touch $@
 
 .PHONY: patch
